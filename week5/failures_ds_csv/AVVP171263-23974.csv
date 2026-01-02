@@ -1,0 +1,55 @@
+Action,Data,Expected Result,Call test,Call test parameters
+,,,AVVP171263-22488,
+[TESTSTEP]	 set Trailer Connection Status = FALSE ,step [0]:TRAILER_PRETEST_CLEANUP: [TESTFLOW],,,
+"[TESTSTEP]	 remove_TrailerProfileFile 
+
+Run in qnx:
+
+rm /persist/vpe/resources/profile_[0-9].txt{{{}{}}}",step [1]:TRAILER_PRETEST_CLEANUP: [TESTFLOW],,,
+"\[TESTSTEP]	 Set turn signal to FALSE 
+
+Via cli command:
+
+echo send_signal CAN_TURN_SIGNAL_SWITCH_LEFT_ACTIVE 0 >> /tmp/vpe_cli.txt
+
+echo send_signal CAN_TURN_SIGNAL_SWITCH_RIGHT_ACTIVE 0 >> /tmp/vpe_cli.txt",step [2]:TRAILER_PRETEST_CLEANUP: [TESTFLOW],,,
+[TESTSTEP]	 Set driven and non-driven vehicle speed = 0  ,"step [0]:Initialize Test - Park, Speed 0, Steering 0 [TESTFLOW]",,,
+[TESTSTEP]	 set Vehicle Movement State = PARK ,"step [1]:Initialize Test - Park, Speed 0, Steering 0 [TESTFLOW]",,,
+[TESTSTEP]	 set Front Steering Wheel Angle = 0 ,"step [2]:Initialize Test - Park, Speed 0, Steering 0 [TESTFLOW]",,,
+[TESTSTEP]	 Open Camera App  ,,,,
+"[TESTSTEP]	 Select Trailer View = CARGO_BED 
+ * For Vehicle\HMI:
+ ** Use HMI display buttons in camera APP to select the view CARGO_BED
+
+ * For CLI use qnx command:
+ ** echo send_signal hmi_viewing_viewport_selection 20   >> /tmp/vpe_cli.txt",,,,
+"[VERIFYSTEP]	 verify_selectedView_started_providing= CARGO_BED 
+ 
+
+* Visually verify that the view being presented on the screen is CARGO_BED",,,,
+"[VERIFYSTEP]	 verify_LastKnownViewSaved_is_selectedView = CARGO_BED 
+
+Saving was successful for VPE viewing user preferences to file:
+/persist/vpe/resources/user_settings.txt
+
+The file includes 4 numbers. The *3rd number* should be as shown below. The rest is irrelevant
+
+1 1 20  0",,,,
+[TESTSTEP]	 Close Camera App ,,,,
+[TESTSTEP]	 Wait 3 seconds ,,,,
+"[VERIFYSTEP]	 Verify android screen is shown
+Verify the camera app is not opened, and android is being shown",,,,
+[TESTSTEP]	 Open Camera App  ,,,,
+"[VERIFYSTEP]	 verify_selectedView_started_providing= CARGO_BED 
+ 
+
+* Visually verify that the view being presented on the screen is CARGO_BED",,,,
+"[TESTSTEP]	 Select view by user = SV_FRONT_STANDARD 
+ * For Vehicle\HMI:
+ ** Use HMI display buttons in camera APP to select the view SV_FRONT_STANDARD
+ * For selection through qnx:
+ ** echo send_signal hmi_viewing_viewport_selection 1U   >> /tmp/vpe_cli.txt",,,,
+"[VERIFYSTEP]	 verify_currentView_is_selectedView = SV_FRONT_STANDARD 
+
+Visually verify that the view being presented on the screen is SV_FRONT_STANDARD",,,,
+[TESTSTEP]	 Close Camera App ,,,,

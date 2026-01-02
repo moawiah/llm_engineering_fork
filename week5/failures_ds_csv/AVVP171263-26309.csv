@@ -1,0 +1,25 @@
+Action,Data,Expected Result,Call test,Call test parameters
+[TESTSTEP]	 set Vehicle Movement State = PARK ,,,,
+,,,AVVP171263-22488,
+[TESTSTEP]	 Open Camera App  ,,,,
+"[TESTSTEP]	 Select Trailer View = CARGO_BED by CLI = No 
+
+for CLI=Yes use qnx command:
+
+echo send_signal hmi_viewing_viewport_selection 20   >> /tmp/vpe_cli.txt
+
+for CLI=No:
+Use HMI display buttons in camera APP to select the view CARGO_BED",,,,
+"[VERIFYSTEP]	 verify_selectedView_started_providing= CARGO_BED 
+
+ 
+
+Visually verify that the view being presented on the screen is CARGO_BED 
+
+Verify that *either* of the following message was added to the dlt log:
+
+<GFX> VpeGraphicsViewportNode::process - first frame for node: CARGO_BED_VIEW__GRAPHICS_NODE
+
+*or*
+
+<GFX> VpeGraphicsViewportNode::process - first frame for node: CARGO_BED_SPLIT_VIEW__GRAPHICS_NODE",,,,

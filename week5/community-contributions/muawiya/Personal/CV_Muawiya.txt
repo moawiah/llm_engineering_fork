@@ -1,0 +1,56 @@
+CURRICULUM VITAE - MUAWIYA
+    
+    PERSONAL INFORMATION
+    Name: Muawiya
+    Email: muawiya@example.com
+    Phone: +1234567890
+    Location: [Your Location]
+    
+    PROFESSIONAL SUMMARY
+    Enthusiastic developer and student with a passion for technology and programming. 
+    Currently learning Django framework and web development. Active participant in 
+    the LLM engineering community and working on personal projects.
+    
+    EDUCATION
+    - Currently pursuing studies in Computer Science/Programming
+    - Learning Django web framework
+    - Studying web development and programming concepts
+    
+    TECHNICAL SKILLS
+    - Python Programming
+    - Django Web Framework
+    - Virtual Environment Management
+    - Git and GitHub
+    - Database Management with Django
+    - Basic Web Development
+    
+    CURRENT PROJECTS
+    - Learning Django through practical exercises
+    - Building web applications
+    - Working on LLM engineering projects
+    - Contributing to community projects
+    - Personal data management and RAG systems
+    
+    LEARNING GOALS
+    - Master Django framework
+    - Build full-stack web applications
+    - Learn machine learning and AI
+    - Contribute to open source projects
+    - Develop expertise in modern web technologies
+    
+    INTERESTS
+    - Web Development
+    - Artificial Intelligence
+    - Machine Learning
+    - Open Source Software
+    - Technology and Programming
+    
+    LANGUAGES
+    - English
+    - [Add other languages if applicable]
+    
+    CERTIFICATIONS
+    - [Add any relevant certifications]
+    
+    REFERENCES
+    Available upon request

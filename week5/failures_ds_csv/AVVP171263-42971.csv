@@ -1,0 +1,96 @@
+Action,Data,Expected Result,Call test,Call test parameters
+,,,AVVP171263-37744,
+set Vehicle Movement State = Neutral \[TESTSTEP],$automation_keycode=change_gear,None,,
+"Verify view is being provided = REAR_PERSPECTIVE  \[VERIFYSTEP]
+
+* Visually verify that the view being presented on the screen is REAR_PERSPECTIVE
+* Visually verify that view aligns with view orientation:
+** *All Rear views are flipped* (Rear perspective, Rear overhead, Side rearward, Split mirror, Rear Trailer, Cargo bed)
+** *All Front views are NOT flipped* (Else)",$automation_keycode=verify_view,None,,
+set Vehicle Movement State = Neutral \[TESTSTEP],$automation_keycode=change_gear,None,,
+"Verify view is being provided = Rear Perspective view  \[VERIFYSTEP]
+
+* Visually verify that the view being presented on the screen is Rear Perspective view
+* Visually verify that view aligns with view orientation:
+** *All Rear views are flipped* (Rear perspective, Rear overhead, Side rearward, Split mirror, Rear Trailer, Cargo bed)
+** *All Front views are NOT flipped* (Else)",$automation_keycode=verify_view,None,,
+"Select view by user = Curb front combo view [TESTSTEP]
+ * For Vehicle\HMI:
+ ** Use HMI display buttons in camera APP to select the view Curb front combo view
+ * For selection through qnx:
+ ** echo send_signal hmi_viewing_viewport_selection nan >> /tmp/vpe_cli.txt",$automation_keycode=select_view,None,,
+"Verify view is being provided = Curb front combo view \[VERIFYSTEP]
+
+* Visually verify that the view being presented on the screen is Curb front combo view
+* Visually verify that view aligns with view orientation:
+** *All Rear views are flipped* (Rear perspective, Rear overhead, Side rearward, Split mirror, Rear Trailer, Cargo bed)
+** *All Front views are NOT flipped* (Else)",$automation_keycode=verify_view,None,,
+Set driven and non-driven vehicle speed = 0  [TESTSTEP],$automation_keycode=set_driven_and_non_driven_speed,None,,
+set Vehicle Movement State = PARK \[TESTSTEP],$automation_keycode=change_gear,None,,
+"Verify android screen is shown[VERIFYSTEP]
+Verify the camera app is not opened, and android is being shown",$automation_keycode=verify_android,None,,
+"Set bench to Suspend / Shut Down Mode via ADB shell \[TESTSTEP]
+
+Run ADB command ""adb shell settings put global suspend_to_ram_enabled 1""
+
+0 - shutdown
+
+1 - suspend",$automation_keycode=change_suspend_to_ram_mode,None,,
+"System Power Mode = OFF [TESTSTEP]
+
+*If on Slim Bench:* In VehicleSpy change the power mode to OFF
+
+*If on Full Bench:* In relay press Break+Start, then Break+Start again",$automation_keycode=system_power_mode_off,None,,
+Wait 1 seconds [TESTSTEP],$automation_keycode=wait_seconds,None,,
+"set Door Open [TESTSTEP]
+
+In VehicleSpy set driver's door status to open",$automation_keycode=open_door,None,,
+Wait 1 seconds [TESTSTEP],$automation_keycode=wait_seconds,None,,
+"set Door Close [TESTSTEP]
+
+In VehicleSpy set driver's door status to closed",$automation_keycode=close_door,None,,
+Wait 0.5 seconds [TESTSTEP],$automation_keycode=wait_seconds,None,,
+"set Model Status = OFF [TESTSTEP]
+
+*This applied only for Slim Bench*
+In VehicleSpy set model status to OFF",$automation_keycode=set_model_off,None,,
+"verify_susccesful_rtos_Suspend\[VERIFYSTEP]
+
+Monitor serial console for:
+
+* ""deactivated all life.* agents""
+
+or until timeout of: 330 seconds has reached",$automation_keycode=verify_successful_rtos_suspend,None,,
+Wait 5 seconds [TESTSTEP],$automation_keycode=wait_seconds,None,,
+"set Model Status = ON [TESTSTEP]
+
+*This applied only for Slim Bench*
+In VehicleSpy set model status to OFF",$automation_keycode=set_model_on,None,,
+Wait 0.5 seconds [TESTSTEP],$automation_keycode=wait_seconds,None,,
+"set Door Open [TESTSTEP]
+
+In VehicleSpy set driver's door status to open",$automation_keycode=open_door,None,,
+Wait 1 seconds [TESTSTEP],$automation_keycode=wait_seconds,None,,
+"set Door Close [TESTSTEP]
+
+In VehicleSpy set driver's door status to closed",$automation_keycode=close_door,None,,
+Wait 1 seconds [TESTSTEP],$automation_keycode=wait_seconds,None,,
+"Power Mode = PROPULSION [TESTSTEP]
+
+*If on Slim Bench:* In VehicleSpy change the power mode to  PROPULSION
+
+*If on Full Bench:* In relay press Break+Start, then Break+Start again",$automation_keycode=set_power_mode_propulsion,None,,
+"verify_susccesful_rtos_Resume \[VERIFYSTEP]
+
+Monitor serial console for:
+
+* ""SUSD_PLC_STATE_RTOS_RESUME""
+
+or until timeout of: 40 seconds has reached",$automation_keycode=verify_successful_rtos_resume,None,,
+Open Camera App  [TESTSTEP],$automation_keycode=open_camera_application,None,,
+"Verify view is being provided = Curb front overhead view \[VERIFYSTEP]
+
+* Visually verify that the view being presented on the screen is Curb front overhead view
+* Visually verify that view aligns with view orientation:
+** *All Rear views are flipped* (Rear perspective, Rear overhead, Side rearward, Split mirror, Rear Trailer, Cargo bed)
+** *All Front views are NOT flipped* (Else)",$automation_keycode=verify_view,None,,

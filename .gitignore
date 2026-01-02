@@ -189,3 +189,12 @@ nohup.out
 *.png
 
 scraper_cache/
+
+# Ignore large Chroma database files
+**/chroma.sqlite3
+chroma_failures_ds/
+**/chroma_failures_ds/
+**/chroma_test_step_vectors/
+
+# Ignore large zip files
+*.zip

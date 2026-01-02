@@ -1,0 +1,138 @@
+Action,Data,Expected Result,Call test,Call test parameters
+,,,AVVP171263-22104,
+set Trailer Connection Status = FALSE [TESTSTEP],$automation_keycode=trailer_connection_status,None,,
+"remove_TrailerProfileFile [TESTSTEP]
+
+Run in qnx:
+
+rm /persist/vpe/resources/profile_[0-9].txt{{{}{}}}",$automation_keycode=trailer_delete_all_profile_files,None,,
+"Set turn signal to FALSE \[TESTSTEP]
+
+* use *Vspy* Signal if signal implemented, SB already support
+* Else, If signal does not exist in Model, then:
+** Via cli command:
+** echo send_signal CAN_TURN_SIGNAL_SWITCH_LEFT_ACTIVE 0 >> /tmp/vpe_cli.txt
+** echo send_signal CAN_TURN_SIGNAL_SWITCH_RIGHT_ACTIVE 0 >> /tmp/vpe_cli.txt",$automation_keycode=set_turn_signals_to_false,None,,
+set Trailer Connection Status = FALSE [TESTSTEP],$automation_keycode=trailer_connection_status,None,,
+set Vehicle Movement State = PARK \[TESTSTEP],$automation_keycode=change_gear,None,,
+Set driven and non-driven vehicle speed = 80  [TESTSTEP],$automation_keycode=set_driven_and_non_driven_speed,None,,
+"Insert trailer profile [TESTSTEP]
+
+profile setup:
+* Z:\0 Trailer_Validation\7 Automation
+* mount -uw /
+* copy profiles to /persist/vpe/resources/
+* copy Z:\0 Trailer_Validation\7 Automation\ service.TrailerControlMockup to /usr/bin
+* cd /usr/bin/
+* chmod 777 *
+* cd /
+
+Action 
+* ./usr/bin/service.TrailerControlMockup
+* SetTrailerProfile /persist/vpe/resources/_profile_a_1.txt
+* profile_database.txt à value is 1 for example 
+
+validation 
+* slog2info -w | grep -i profile
+* [VPE] [_general] [info] <t_25>[saveToFile():127] Saving trailer active profile to /persist/vpe/resources/profile_1.txt is successful",$automation_keycode=trailer_insert_profile,None,,
+set Front Steering Wheel Angle = 50 [TESTSTEP],$automation_keycode=steering_wheel_change,None,,
+"slog2info, start listening, insert pattern [TESTSTEP]
+
+Clear all previous slog2info queries, then run in ssh (QNX):
+
+slog2info -W | grep -iE ""Calibration started|TaaState""",$automation_keycode=start_listen_slog2info,None,,
+set Trailer Connection Status = TRUE [TESTSTEP],$automation_keycode=trailer_connection_status,None,,
+set Vehicle Movement State = FORWARD \[TESTSTEP],$automation_keycode=change_gear,None,,
+set Front Steering Wheel Angle = 0 [TESTSTEP],$automation_keycode=steering_wheel_change,None,,
+Set driven and non-driven vehicle speed = 25  [TESTSTEP],$automation_keycode=set_driven_and_non_driven_speed,None,,
+Wait 5 seconds [TESTSTEP],$automation_keycode=wait_seconds,None,,
+"verify Trailer calibration Invoked and TAA in Active\[VERIFYSTEP]
+search for following messages in dlt:
+
+1. Calibration started
+2. Entering State ""VpeTaaStateActive""",$automation_keycode=verify_calibration_and_taa_active,None,,
+"slog2info, start listening, insert pattern [TESTSTEP]
+
+Clear all previous slog2info queries, then run in ssh (QNX):
+
+slog2info -W | grep -iE ""VPMHitchArticulationFusionNode""",$automation_keycode=start_listen_slog2info,None,,
+set Front Steering Wheel Angle = 200 [TESTSTEP],$automation_keycode=steering_wheel_change,None,,
+"verify_TAA_equal_to_wheelAngle \[VERIFYSTEP]
+
+Verify  Angle  =\! 0 (not equal to zero)
+
+See example:
+
+*handleArticulationAngleResultMessage*",$automation_keycode=verify_taa_change_per_steering_wheel_angel,None,,
+Set driven and non-driven vehicle speed = 0  [TESTSTEP],$automation_keycode=set_driven_and_non_driven_speed,None,,
+set Vehicle Movement State = PARK \[TESTSTEP],$automation_keycode=change_gear,None,,
+"Set bench to Suspend / Shut Down Mode via ADB shell \[TESTSTEP]
+
+Run ADB command ""adb shell settings put global suspend_to_ram_enabled 1""
+
+0 - shutdown
+
+1 - suspend",$automation_keycode=change_suspend_to_ram_mode,None,,
+"System Power Mode = OFF [TESTSTEP]
+
+*If on Slim Bench:* In VehicleSpy change the power mode to OFF
+
+*If on Full Bench:* In relay press Break+Start, then Break+Start again",$automation_keycode=system_power_mode_off,None,,
+Wait 1 seconds [TESTSTEP],$automation_keycode=wait_seconds,None,,
+"set Door Open [TESTSTEP]
+
+In VehicleSpy set driver's door status to open",$automation_keycode=open_door,None,,
+Wait 1 seconds [TESTSTEP],$automation_keycode=wait_seconds,None,,
+"set Door Close [TESTSTEP]
+
+In VehicleSpy set driver's door status to closed",$automation_keycode=close_door,None,,
+Wait 0.5 seconds [TESTSTEP],$automation_keycode=wait_seconds,None,,
+"set Model Status = OFF [TESTSTEP]
+
+*This applied only for Slim Bench*
+In VehicleSpy set model status to OFF",$automation_keycode=set_model_off,None,,
+"verify_susccesful_rtos_Suspend[VERIFYSTEP]
+
+search for:
+ - Current: deactivated all life.* agents",$automation_keycode=verify_successful_rtos_suspend,None,,
+"set Model Status = ON [TESTSTEP]
+
+*This applied only for Slim Bench*
+In VehicleSpy set model status to OFF",$automation_keycode=set_model_on,None,,
+"Power Mode = PROPULSION [TESTSTEP]
+
+*If on Slim Bench:* In VehicleSpy change the power mode to  PROPULSION
+
+*If on Full Bench:* In relay press Break+Start, then Break+Start again",$automation_keycode=set_power_mode_propulsion,None,,
+"Set trailer customizations \[TESTSTEP]
+
+echo jack_knife_enabled 0 >  /tmp/vpe_cli.txt
+
+echo trailer_length_indicator_enabled 1   > /tmp/vpe_cli.txt",$automation_keycode=set_trailer_customizations,None,,
+"Set auto side view configuration 1 [TESTSTEP]
+
+Run in QNX:
+echo auto_side_vision 1  >> /tmp/vpe_cli.txt",$automation_keycode=send_auto_side_value_via_command,None,,
+set Vehicle Movement State = FORWARD \[TESTSTEP],$automation_keycode=change_gear,None,,
+"Set turn signal to FALSE \[TESTSTEP]
+
+* use *Vspy* Signal if signal implemented, SB already support
+* Else, If signal does not exist in Model, then:
+** Via cli command:
+** echo send_signal CAN_TURN_SIGNAL_SWITCH_LEFT_ACTIVE 0 >> /tmp/vpe_cli.txt
+** echo send_signal CAN_TURN_SIGNAL_SWITCH_RIGHT_ACTIVE 0 >> /tmp/vpe_cli.txt",$automation_keycode=set_turn_signals_to_false,None,,
+Wait 0.5 minutes [TESTSTEP],$automation_keycode=wait_seconds,None,,
+"Set turn signal RIGHT to TRUE \[TESTSTEP]
+
+
+
+* use *Vspy* Signal if signal implemented, SB already support
+* *Else*, If signal does not exist in Model, then:
+** Via cli command:
+** echo send_signal CAN_TURN_SIGNAL_SWITCH_RIGHT_ACTIVE 1 >> /tmp/vpe_cli.txt",,None,,
+"verify_autoView_started_providing= TRAILERING_RIGHT_MIRROR [VERIFYSTEP]
+
+Verify that the following message was added to the dlt log:
+
+<GFX> VpeGraphicsViewportNode::process - first frame for node: TRAILERING_RIGHT_MIRROR_VIEW__GRAPHICS_NODE",$automation_keycode=trailer_verify_view_should_be_changed,None,,
+verify_LengthGuidelines_provided_state = straight_right_side,$automation_keycode=trailer_verify_guidelines,None,,
